@@ -3,13 +3,13 @@
 
 create table if not exists public.scoreboard (
   id integer primary key check (id = 1),
-  jayden_wins integer not null default 6 check (jayden_wins >= 0),
-  nasreen_wins integer not null default 1 check (nasreen_wins >= 0),
+  jayden_wins integer not null default 0 check (jayden_wins >= 0),
+  nasreen_wins integer not null default 0 check (nasreen_wins >= 0),
   updated_at timestamptz not null default now()
 );
 
 insert into public.scoreboard (id, jayden_wins, nasreen_wins)
-values (1, 6, 1)
+values (1, 0, 0)
 on conflict (id) do nothing;
 
 create table if not exists public.matches (
