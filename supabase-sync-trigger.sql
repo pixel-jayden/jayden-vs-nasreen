@@ -34,3 +34,12 @@ drop trigger if exists match_deleted_updates_scoreboard on public.matches;
 create trigger match_deleted_updates_scoreboard
 after delete on public.matches
 for each row execute function public.apply_match_to_scoreboard();
+
+
+-- Recalculate totals from the actual match history.
+-- This removes the temporary 6-1 seed score if no matches were entered.
+update public.scoreboard
+set jayden_wins = (select count(*)::integer from public.matches where winner = 'Jayden'),
+    nasreen_wins = (select count(*)::integer from public.matches where winner = 'Nasreen'),
+    updated_at = now()
+where id = 1;
