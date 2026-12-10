@@ -45,7 +45,7 @@ header{text-align:center;margin-bottom:30px}header .eyebrow{font:11px 'DM Mono',
   const SUPABASE_KEY = 'sb_publishable_PDSzEUXbe2vWpB4tKRAMvw__dphf7dY';
   const API = SUPABASE_URL + '/rest/v1';
   const $ = id => document.getElementById(id);
-  let matches = [], scores = { jayden_wins: 6, nasreen_wins: 1 }, busy = false;
+  let matches = [], scores = { jayden_wins: 0, nasreen_wins: 0 }, busy = false;
   const headers = {
     apikey: SUPABASE_KEY,
     Authorization: 'Bearer ' + SUPABASE_KEY,
